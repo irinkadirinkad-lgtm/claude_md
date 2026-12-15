@@ -165,15 +165,17 @@ JSON (monthOptions/dashboard/reserveByMonth) для вкладки «Плани�
 (JSON API журнала) + вкладка «Планировщик» (planner-viewer). Исходник фронтенда теперь В
 РЕПОЗИТОРИИ: подпапка `planirovshik-app/` (index.html + иконки + manifest + firebase.json +
 .firebaserc). Раньше исходника не было (только живой деплой) — заведён при редизайне 08.07.2026.
-- **Firebase:** проект (Project ID) — **`finance-elnaturel`**, НЕ «planirovshik». `planirovshik`
-  — это hosting-САЙТ (target) внутри проекта (второй сайт там же — `finance-elnaturel.web.app`).
-  Деплой из `planirovshik-app/`: `firebase deploy --only hosting:planirovshik --project finance-elnaturel`.
-- **firebase login в контейнере — капризный:** только через СТАРУЮ версию CLI
-  (`npm i -g firebase-tools@11.30.0`) и pty-обёртку (в новых версиях ссылка auth.firebase.tools
-  даёт «Unable to verify client» — сервер придирчив к IP контейнера; прошло с 3-й свежей ссылки,
-  открывать СРАЗУ). Ирина открывает ссылку с телефона, присылает код. REST-деплой через
-  clasp-токен НЕ работает (токен от чужого GCP-проекта Apps Script, Firebase Hosting API
-  выключен, quota-project сменить нет прав). Детали — в STATUS.md репозитория.
+- **Firebase Hosting.** В проекте `finance-elnaturel` размещены
+  [Планировщик](https://planirovshik.web.app) и [Финансовая отчётность](https://elnaturel-finance.web.app).
+  Публикация из корня финансового репозитория выполняется по
+  [инструкции деплоя](https://github.com/irinkadirinkad-lgtm/Yclients_integration_tables_application/blob/main/.claude/skills/my-skill-deploy-finance-app/SKILL.md).
+  Для Планировщика передаётся аргумент `planner`, для отчётности — `finance`.
+- **История расходов.** На вкладке «Ввод» под формой находится свёрнутый список.
+  В нём до десяти расходов, подтверждённых журналом. Они сохраняются в браузере
+  после закрытия приложения. Суммы с копейками показаны через точку. В начале
+  записи идут статья и сумма, ниже поставщик, дата, касса и комментарий при наличии.
+  Предупреждение о дубле сравнивает дату платежа, сумму, поставщика, статью и кассу.
+  При совпадении можно отменить ввод или подтвердить повторную запись.
 - **Стиль (утверждён Ириной 08.07.2026):** шрифт **Arsenal** (вшит data-URI), liquid glass
   (прозрачные плашки), логотип-тюльпан справа сверху, вкладки-таблетка; заголовки КАПСЛОКОМ,
   мелкие подписи строчными; светлая+тёмная темы идентичны. Кнопка «Только Планировщик» УБРАНА.
