@@ -29,3 +29,7 @@
   Тогда же включится разрез «Люди» и разбивка непонятых слов по почерку каждого.
 - ⏭️ **Новые комплексы услуг** — при появлении спросить Ирину и завести заранее
   (например, «Брови + ресницы» или «Стрижка + окрашивание»).
+
+## EL’NATUREL · Виртуальный администратор
+
+При продолжении работы открыть [текущий этап](https://github.com/irinkadirinkad-lgtm/salon-virtualnyy-administrator/blob/main/STATUS.md) и [открытые задачи по этапам](https://github.com/irinkadirinkad-lgtm/salon-virtualnyy-administrator/blob/main/PLANS.md). Подробности и отметки о выполнении ведём в проекте.

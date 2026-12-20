@@ -11,5 +11,6 @@
 | Статистика входящего трафика | [Трафик](incoming-traffic.md) | [STATUS.md](https://github.com/irinkadirinkad-lgtm/statistika-vhodyashiy-trafik-klientov/blob/main/STATUS.md) |
 | Инвестиции | [Учёт инвестиций](investments.md) | [STATUS.md](https://github.com/irinkadirinkad-lgtm/investicii/blob/main/STATUS.md) |
 | Товары, поставки, цены | [README проекта](https://github.com/irinkadirinkad-lgtm/tovary-postavki-ceny/blob/main/README.md) | [STATUS.md](https://github.com/irinkadirinkad-lgtm/tovary-postavki-ceny/blob/main/STATUS.md) |
+| EL’NATUREL · Виртуальный администратор | [Документы](https://github.com/irinkadirinkad-lgtm/salon-virtualnyy-administrator/blob/main/README.md) · [План](https://github.com/irinkadirinkad-lgtm/salon-virtualnyy-administrator/blob/main/PLANS.md) | [STATUS.md](https://github.com/irinkadirinkad-lgtm/salon-virtualnyy-administrator/blob/main/STATUS.md) |
 
 [Где находятся общие ресурсы и как читать YClients](shared-access.md).
