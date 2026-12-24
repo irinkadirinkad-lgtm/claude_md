@@ -6,6 +6,33 @@
 (1/2/3) ниже — в `STATUS.md` репозитория `Yclients_integration_tables_application`, не здесь.
 
 
+### Финансовое приложение — вход и выпуск из main
+
+Ирина уже настроила доступ. В новом чате самостоятельно используй
+[сценарий GitHub Actions](https://github.com/irinkadirinkad-lgtm/Yclients_integration_tables_application/blob/main/.github/workflows/check-finance-live.yml)
+в существующем репозитории. Рабочий адрес — [финансовый отчёт](https://elnaturel-finance.web.app).
+При штатной работе не проси Ирину заново входить, выдавать права или открывать Colab.
+
+- **Проверить без публикации** — `gh workflow run check-finance-live.yml --ref main`.
+  Браузер GitHub сам вводит сохранённый секрет `FINANCE_APP_PASSWORD` в форму отчёта.
+  Не извлекай его и не проси прислать пароль.
+- **Выпустить согласованные изменения интерфейса** — после слияния в `main`
+  запусти из корня финансового репозитория
+  `gh workflow run check-finance-live.yml --ref main -f publish=true`.
+  Через Workload Identity Federation Google выдаёт служебной учётной записи
+  `finance-report-publisher` доступ к Hosting на 10 минут. Для каждого выпуска
+  доступ выдаётся заново без участия владельца. Слияние само по себе сайт не обновляет.
+- **Проверить результат** — дождись завершения именно своего запуска, сверь страницу с
+  `main`, проверь семь вкладок, включая «Аналитику дня». Если прошёл `publish`, а
+  `browser` дал ошибку, проверь журнал и повтори только проверку. При сбое доступа
+  сначала установи причину по этапу и журналу. К Ирине обращайся только для
+  конкретного действия, которое действительно доступно лишь владельцу.
+
+[Успешный выпуск и вход](https://github.com/irinkadirinkad-lgtm/Yclients_integration_tables_application/actions/runs/51425899653/attempts/2) ·
+[Инструкция выпуска](https://github.com/irinkadirinkad-lgtm/Yclients_integration_tables_application/blob/main/.claude/skills/my-skill-deploy-finance-app/SKILL.md).
+Сценарий обновляет только сайт финансового отчёта. У Планировщика, таблиц и серверных
+скриптов отдельные способы доступа и обновления.
+
 ### Текущее состояние — готово и работает
 
 #### Google Таблица «Финансовые операции — рабочая таблица» (= СИСТЕМНАЯ таблица)
@@ -177,7 +204,7 @@ JSON (monthOptions/dashboard/reserveByMonth) для вкладки «Плани�
   [Планировщик](https://planirovshik.web.app) и [Финансовая отчётность](https://elnaturel-finance.web.app).
   Публикация из корня финансового репозитория выполняется по
   [инструкции деплоя](https://github.com/irinkadirinkad-lgtm/Yclients_integration_tables_application/blob/main/.claude/skills/my-skill-deploy-finance-app/SKILL.md).
-  Для Планировщика передаётся аргумент `planner`, для отчётности — `finance`.
+  Для Планировщика у скрипта публикации есть аргумент `planner`. Финансовый сайт выпускается через GitHub Actions.
 - **История расходов.** На вкладке «Ввод» под формой находится свёрнутый список.
   В нём до десяти расходов, подтверждённых журналом. Они сохраняются в браузере
   после закрытия приложения. Суммы с копейками показаны через точку. В начале
@@ -203,22 +230,17 @@ JSON (monthOptions/dashboard/reserveByMonth) для вкладки «Плани�
 промежуточной пересылки файлов. Текущий доступ проверяю перед работой. Общие правила —
 [доступ к внешним инструментам](../AGENTS.md#доступ-к-внешним-инструментам-требующим-oauth-например-clasp).
 
-**Более быстрый способ авторизации clasp (обнаружено 04.07.2026, из ветки main):** вместо
-интерактивного `clasp login` каждый раз, можно прочитать уже готовый `~/.clasprc.json` из
-Google Drive — файл «CLAUD системные/clasp-credentials.json» (id
-`121GGUUB7g8TFzGfkoCQwnefA0xdW_Swv`), записать его содержимое в `~/.clasprc.json` на диске,
-и `clasp` сразу заработает без ссылки-авторизации через Ирину. Проверить, что токен внутри
-ещё не протух (refresh_token обычно долгоживущий) — если протух, тогда уже обычный
-интерактивный логин.
+Для Apps Script проверяй доступ штатной командой установленного `clasp`.
+Файлы авторизации и токены не копируй из Drive. Для выпуска финансового сайта
+через GitHub Actions локальный вход в `clasp` не требуется.
 
 **Production deployment ID** (веб-приложение, `AKfycbwb4Xb2u8WNO9bHOes1MihWH8FeI5jExClurhtVQpkpSVgP-Yw2anyVuow6upo-39w`)
 — после `clasp push` живой URL обновляется только через `clasp deploy -i <этот ID>`
 (деплой с `ANYONE_ANONYMOUS` не следует за @HEAD). То же правило — у всех остальных
 скриптов проекта (planner-new, planner-viewer, employees-integration, viewer-api).
 
-GitHub Actions-автодеплой удалён 08.07.2026 (дублировал ручной clasp-процесс и, вероятно,
-провоцировал слёты авторизации: каждый git-пуш дёргал живой скрипт). Пуш в `main` — теперь
-просто git; деплой — только осознанно через clasp.
+В 2026 году отключили автоматическую отправку Apps Script при каждом пуше.
+Выпуск интерфейса финансового отчёта через GitHub Actions запускается отдельно.
 
 **Известная особенность:** после правок кода скрипта Google может молча отзывать
 авторизацию веб-приложения (Access Denied). Фикс: Ирина открывает script.google.com →
@@ -293,7 +315,7 @@ M ТоварИТОГО* | N Кол-во продаж шт | O Себестоим
 (standalone, тянет из YClients, таблицы между собой НЕ связаны; расписание, без вебхука).
 - **scriptId** `1ST_zHvsyOfUj_tvnsQEiirNxepqs1rlRed6djejNioPfC7j8i6CYK4mq`; **деплой** (web app,
   ANYONE_ANONYMOUS; служебные действия — ТОЛЬКО владельцу по `Session.getActiveUser()`,
-  пароля в коде нет с 26.07.2026; исключение — `appDay`/`appRange` под `APP_KEY`, только чтение)
+  для `appDay` и `appRange` действует проверка пароля приложения, только чтение)
   `AKfycbwKyxSZh6BwBLB-twobNr9jhK_Z8_b5onpC0A58PfpF4rlUMGrDJuYMwfyMtYtzDgDseg`.
   Script Properties: PARTNER_TOKEN, COMPANY_ID=328251, YC_LOGIN, YC_PASSWORD, USER_TOKEN(сам).
 - **Действия (doGet, гейт key):** `runMonth&month=YYYY-MM` (записать месяц); `previewMonth/previewDay&date=/
@@ -339,18 +361,17 @@ M ТоварИТОГО* | N Кол-во продаж шт | O Себестоим
 - **Фронтенд:** `finance-report-app/` в репозитории. Firebase Hosting, проект `finance-elnaturel`,
   сайт `elnaturel-finance` → **https://elnaturel-finance.web.app**. Иконка — фирменный цветок
   (файлы `flower-*.png`). Самодостаточный `index.html` (шрифт/логотипы data-URI).
-- **Пароль на входе (14.07):** экран-гейт `.gate` + `<body class="locked">`, разблокировка снимает класс
-  (оверлей поверх, appWrap не прячется → графики не ломаются). SHA-256 на клиенте (хеш `89638b…`, тот же
-  пароль, что был на старом viewer), флаг `gatePassed` в localStorage. Осознанно слабая защита — от
-  случайной утечки ссылки, не от взлома (решение Ирины). Сброс входа = очистить данные сайта.
+- **Вход.** Форма вызывает `checkAccess`. Оба серверных модуля проверяют пароль
+  по закрытой настройке владельца. Для проверки экрана используй GitHub Actions
+  по инструкции в начале этой справки. Пароль приложения не даёт прав на выпуск сайта.
 - **Бэкенд:** `finance-report-app-api/` — отдельный Apps Script, ТОЛЬКО ЧТЕНИЕ (изолирован от
   `finance-integration/`, где есть запись). scriptId `1ilQnPzt9pxWXRk1F4M6vMaAJ7e5H-CeTcHXeMlVBvha-xiK5heev7q2Q`,
   деплой `AKfycbxwpqYCDc1y0G_4CqACUHih6fNuL0Px2BM96WfaSug-3cZqdOje3GRt8tnAOezyRBcbjg`
-  (ANYONE_ANONYMOUS, executeAs владелец, без ключа — как viewer-api). Действия: `monthOptions`,
+  (ANYONE_ANONYMOUS, executeAs владелец). Доступ к данным защищён паролем. Действия: `monthOptions`,
   `overview`, `history`, `plan`, `sales`, `salesHistory`, `directions`, `drfakt`, `masters`, `services`,
   `fot`, `clients` — читают готовые значения листов, ничего не считают сами.
 - **Вкладка «Аналитика дня» (14.07):** ЖИВЬЁМ из YClients ПО КНОПКЕ (не app-api, а отдельный экшен
-  `appDay?date=`/`appRange?start=&end=` у скрипта-`finance-integration`, гейт Script Property `APP_KEY`=`k`).
+  `appDay` или `appRange` в `finance-integration` с проверкой пароля приложения).
   Выбор день/период, ленивая загрузка + спиннер. Порядок (15.07): **загруженность СВЕРХУ круговым графиком** (крупный;
   круг = **100% ёмкости салона**: занятая часть = загрузка салона, делится между мастерами по их загрузке, остальное —
   «свободно» серым; на выноске ИМЯ+% мастера, «свободно» — только в легенде; + «загрузка салона») → Прибыль дня
@@ -428,17 +449,9 @@ M ТоварИТОГО* | N Кол-во продаж шт | O Себестоим
   Маркетплейсы устроены так же, но без эквайринга (площадка удерживает комиссию сама).
   ⚠️ Ozon платит с задержкой — товар и деньги попадают в разные месяцы; за год сходится.
   Подробности и проверки — в `STATUS.md` репозитория `Yclients_integration_tables_application`.
-- **Доступ к данным приложения (26.07.2026):** и `app-api`, и `appDay`/`appRange` интеграции
-  требуют параметр `k` = ПАРОЛЬ приложения; сервер сверяет его SHA-256 с эталоном
-  (Script Property `APP_PASS_HASH`, иначе константа в коде). Хеш есть в исходниках страницы,
-  но по хешу авторизоваться нельзя — «посмотреть исходник» доступа не даёт. Смена пароля —
-  в трёх местах сразу: хеш на фронтенде + `APP_PASS_HASH` в обоих скриптах.
-- **Деплой Hosting в сессии:** firebase CLI не нужен — через Hosting REST API с clasp-токеном
-  (scope cloud-platform + заголовок `x-goog-user-project: finance-elnaturel`). Готовый скрипт
-  пересоздаётся в scratchpad; шаги: обновить access_token из ~/.clasprc.json (refresh_token) →
-  version → populateFiles (gzip+sha256) → upload → finalize → release. Apps Script — Apps Script API:
-  `content` PUT → `versions` POST → `deployments` PUT на версию; ⚠️ триггеры исполняют ВЕРСИЮ деплоя,
-  поэтому после заливки сверять код версии с `main`. Живые версии — в STATUS.md репозитория проекта.
+- **Обновление серверной части.** У Apps Script отдельная публикация версии.
+  После изменений сверяй код опубликованной версии с `main`. Актуальные номера
+  указаны в `STATUS.md` репозитория проекта.
 - **Правила визуала (соблюдать во всех блоках, ПРЕДУСМАТРИВАТЬ СРАЗУ, не ждать замечаний Ирины):**
   числа в рядах плашек ВСЕГДА выровнены по низу — **значение = последний элемент плашки, подпись СТРОГО перед
   значением** (не после), иначе разная высота подписей сдвигает цифры (`tile-label:first-child{flex:1 1 auto}` +
